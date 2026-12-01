@@ -8,7 +8,7 @@ check:
   variables:
     MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
     MISE_VERSION: v2026.11.16
-    HARNESS_TEST_REPO: $CI_PROJECT_DIR/../harness
+    HARNESS_TEST_REPO: $CI_PROJECT_DIR/../qarness
   cache:
     key: mise
     paths:
@@ -18,7 +18,7 @@ check:
     - curl -fsSL https://mise.run | sh
     - export PATH="$HOME/.local/bin:$PATH"
     - mise install
-    - git clone --depth 1 https://github.com/AlexFives/harness ../harness
+    - git clone --depth 1 https://github.com/AlexFives/qarness ../qarness
   script:
     - mise run harness:check
     - mise run ci:github

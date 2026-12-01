@@ -1,12 +1,12 @@
 [package]
-name = "harness-cli"
+name = "qarness-cli"
 version = "0.1.0"
 edition = "2021"
-description = "Apply harness packs to a project"
+description = "Apply qarness packs to a project"
 license = "MIT"
 
 [[bin]]
-name = "harness"
+name = "qarn"
 path = "src/main.rs"
 
 [dependencies]

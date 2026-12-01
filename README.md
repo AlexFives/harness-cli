@@ -1,16 +1,16 @@
-# harness-cli
+# qarn
 
-A Rust CLI that applies [agent harness](https://github.com/AlexFives/harness)
+A Rust CLI that applies [qarness](https://github.com/AlexFives/qarness)
 packs to a project. It initializes `AGENTS.md`, `mise.toml`, and
 `.agents/skills` from a `harness.toml` configuration and keeps managed
 blocks in sync.
 
-Behavior is specified in [docs/specs/harness-cli.md](docs/specs/harness-cli.md).
+Behavior is specified in [docs/specs/qarness-cli.md](docs/specs/qarness-cli.md).
 
 ## Requirements
 
 - Rust 1.100 or newer to build.
-- A harness checkout with `core/`, `languages/`, `directions/`, `practices/`,
+- A qarness checkout with `core/`, `languages/`, `directions/`, `practices/`,
   and `profiles/`. The CLI reads packs from that checkout.
 
 ## Build
@@ -23,15 +23,15 @@ cargo install --path .
 ## Usage
 
 ```sh
-harness init --project <dir> --profile rust-ts-fullstack
-harness init --project <dir> --pack spec-driven --target backend:backend:rust
-harness sync --project <dir>
-harness check --project <dir>
-harness compose --project <dir> --target backend
-harness doctor
+qarn init --project <dir> --profile rust-ts-fullstack
+qarn init --project <dir> --pack spec-driven --target backend:backend:rust
+qarn sync --project <dir>
+qarn check --project <dir>
+qarn compose --project <dir> --target backend
+qarn doctor
 ```
 
-Point the CLI at a harness checkout with `--repo <dir>` or `HARNESS_REPO`.
+Point the CLI at a qarness checkout with `--repo <dir>` or `HARNESS_REPO`.
 Without either, it searches the current directory, the executable location,
 and their parents for `core/pack.toml`.
 
@@ -48,7 +48,7 @@ error.
 
 ## Parity
 
-The composition logic mirrors `scripts/sync.ts` in the harness repository.
+The composition logic mirrors `scripts/sync.ts` in the qarness repository.
 On a sample full-stack project with two targets and eight packs the CLI
 produced byte-identical files and console output.
 
@@ -58,5 +58,5 @@ produced byte-identical files and console output.
 mise run check
 ```
 
-The test suite composes real packs from a harness checkout. It looks for a
-sibling `../harness` directory; set `HARNESS_TEST_REPO` to point elsewhere.
+The test suite composes real packs from a qarness checkout. It looks for a
+sibling `../qarness` directory; set `HARNESS_TEST_REPO` to point elsewhere.

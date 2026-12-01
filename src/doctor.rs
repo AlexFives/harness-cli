@@ -121,6 +121,6 @@ pub fn validate_all(repo: &Path) -> Result<Vec<String>> {
             count += 1;
         }
     }
-    println!("harness: packs checked — {count}");
+    println!("qarn: packs checked — {count}");
     Ok(problems)
 }

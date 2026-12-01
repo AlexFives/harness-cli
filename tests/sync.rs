@@ -4,8 +4,8 @@ use std::path::{Path, PathBuf};
 use tempfile::TempDir;
 use toml::Value;
 
-use harness_cli::sync::run_sync;
-use harness_cli::toml_text::parse_toml;
+use qarness_cli::sync::run_sync;
+use qarness_cli::toml_text::parse_toml;
 
 fn repo() -> PathBuf {
     if let Ok(path) = std::env::var("HARNESS_TEST_REPO") {
@@ -14,7 +14,7 @@ fn repo() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .expect("parent")
-        .join("harness")
+        .join("qarness")
 }
 
 const DEFAULT_MANIFEST: &str = r#"packs = ["spec-driven", "contract-first", "docs-quality"]

@@ -1,8 +1,8 @@
-# harness CLI
+# qarn CLI
 
-`harness` applies packs from a harness checkout to a project. It reads
+`qarn` applies packs from a qarness checkout to a project. It reads
 `harness.toml`, composes `AGENTS.md`, merges `mise.toml`, and copies pack
-skills and configs. The CLI installs the harness without Node.
+skills and configs. The CLI installs qarness without Node.
 
 ## Contents
 
@@ -14,7 +14,7 @@ skills and configs. The CLI installs the harness without Node.
 
 ## Intent
 
-A project adopts the harness by declaring packs and targets. The CLI turns
+A project adopts qarness by declaring packs and targets. The CLI turns
 that declaration into rules, tool versions, tasks, and skills.
 
 The install is idempotent: the same inputs produce the same files. Project
@@ -23,25 +23,25 @@ without writing anything.
 
 ## Scenarios
 
-1. **Initialize from a profile.** `harness init --project <dir> --repo
-   <harness> --profile python-cli` writes `harness.toml` and syncs the
+1. **Initialize from a profile.** `qarn init --project <dir> --repo
+   <qarness> --profile python-cli` writes `harness.toml` and syncs the
    project. Exit code is 0.
-2. **Initialize with explicit packs.** `harness init --project <dir> --repo
-   <harness> --pack spec-driven --target backend:backend:rust` writes a
+2. **Initialize with explicit packs.** `qarn init --project <dir> --repo
+   <qarness> --pack spec-driven --target backend:backend:rust` writes a
    manifest with one pack and one target. `--no-sync` writes the manifest
    only.
-3. **Refresh a project.** `harness sync --project <dir> --repo <harness>`
+3. **Refresh a project.** `qarn sync --project <dir> --repo <qarness>`
    applies the manifest. Managed files are updated; project text outside
    markers is preserved. Exit code is 0.
-4. **Preview changes.** `harness sync --project <dir> --repo <harness>
+4. **Preview changes.** `qarn sync --project <dir> --repo <qarness>
    --check` lists created, updated, and unchanged files but writes nothing.
    It exits 1 when the project differs and 0 when it matches.
-5. **Verify a project.** `harness check --project <dir> --repo <harness>` is
+5. **Verify a project.** `qarn check --project <dir> --repo <qarness>` is
    the read-only form of the preview. It prints a drift or match message.
-6. **Inspect composed rules.** `harness compose --project <dir> --repo
-   <harness> --target backend` prints the composed `AGENTS.md` for the
+6. **Inspect composed rules.** `qarn compose --project <dir> --repo
+   <qarness> --target backend` prints the composed `AGENTS.md` for the
    target. Without `--target` it prints the root file.
-7. **Validate packs.** `harness doctor --repo <harness>` validates pack
+7. **Validate packs.** `qarn doctor --repo <qarness>` validates pack
    manifests, tasks, tools, and skill frontmatter. It prints the checked
    pack count.
 
@@ -57,7 +57,7 @@ without writing anything.
 | Unknown command | 2 |
 | `init` without targets or with a malformed target | 2 |
 
-Messages go to stderr with the `harness:` prefix. Warnings go to stderr with
+Messages go to stderr with the `qarn:` prefix. Warnings go to stderr with
 the `warning:` prefix and do not fail the command.
 
 A tool pinned by the project wins over the pack version, with a warning. A
@@ -93,13 +93,13 @@ to the project root and can overwrite same-named files.
 
 ## Acceptance
 
-- `harness init --project <dir> --repo <harness> --profile python-cli`
+- `qarn init --project <dir> --repo <qarness> --profile python-cli`
   exits 0 and creates `harness.toml`, `AGENTS.md`, and `mise.toml`.
-- `harness check --project <dir> --repo <harness>` exits 0 after a sync.
-- A manual edit inside a managed block makes `harness check` exit 1 without
+- `qarn check --project <dir> --repo <qarness>` exits 0 after a sync.
+- A manual edit inside a managed block makes `qarn check` exit 1 without
   rewriting the file.
-- `harness compose --project <dir> --repo <harness>` prints the same content
+- `qarn compose --project <dir> --repo <qarness>` prints the same content
   that `sync` writes to `AGENTS.md`.
-- `harness doctor --repo <harness>` exits 0 on the harness repository.
-- `harness nope` exits 2 with an unknown command message.
+- `qarn doctor --repo <qarness>` exits 0 on the qarness repository.
+- `qarn nope` exits 2 with an unknown command message.
 - `cargo test` and `mise run harness:check` pass in this repository.

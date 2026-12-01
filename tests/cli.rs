@@ -3,7 +3,7 @@ use std::process::Command;
 use tempfile::TempDir;
 
 fn bin() -> &'static str {
-    env!("CARGO_BIN_EXE_harness")
+    env!("CARGO_BIN_EXE_qarn")
 }
 
 fn stderr(output: &std::process::Output) -> String {
@@ -21,7 +21,7 @@ fn unknown_command_exits_two() {
 fn version_exits_zero() {
     let output = Command::new(bin()).arg("version").output().expect("run");
     assert_eq!(output.status.code(), Some(0));
-    assert!(String::from_utf8_lossy(&output.stdout).starts_with("harness "));
+    assert!(String::from_utf8_lossy(&output.stdout).starts_with("qarn "));
 }
 
 #[test]
