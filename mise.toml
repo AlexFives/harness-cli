@@ -1,9 +1,15 @@
 [tools]
 # harness:begin tools
+actionlint = "1.7.12"
 "github:bnjbvr/cargo-machete" = "0.10.1"
+glab = "1.133.0"
 lychee = "0.24.2"
 rumdl = "0.3.6"
+shellcheck = "0.11.0"
+typos = "1.52.2"
 vale = "3.28.1"
+yamllint = "1.38.0"
+zizmor = "1.33.1"
 # harness:end tools
 rust = { version = "1.100.0", components = "rustfmt,clippy" }
 
@@ -30,11 +36,27 @@ depends = ["fmt:check", "clippy", "test"]
 # harness:begin tasks
 [tasks."docs:check"]
 description = "Check documentation structure, style, and local links"
-run = [ "rumdl check README.md AGENTS.md docs", "vale README.md AGENTS.md docs", "lychee --offline --include-fragments -- README.md AGENTS.md docs" ]
+run = [ "rumdl check README.md AGENTS.md docs", "vale README.md AGENTS.md docs", "lychee --offline --include-fragments -- README.md AGENTS.md docs", "typos" ]
 
 [tasks."docs:links"]
 description = "Check external links in documentation"
 run = "lychee --include-fragments --exclude-loopback -- README.md AGENTS.md docs"
+
+[tasks."docs:typos"]
+description = "Check spelling with typos"
+run = "typos"
+
+[tasks."ci:github"]
+description = "Lint GitHub Actions workflows"
+run = [ "actionlint", "zizmor .github/workflows" ]
+
+[tasks."ci:gitlab"]
+description = "Lint GitLab CI configuration"
+run = [ "yamllint .gitlab-ci.yml", "glab ci lint" ]
+
+[tasks."ci:shell"]
+description = "Lint POSIX sh scripts with shellcheck"
+run = "shellcheck -s sh scripts/*.sh"
 
 [tasks."rust:fmt"]
 description = "Format Rust code"
