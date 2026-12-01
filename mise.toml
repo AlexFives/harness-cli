@@ -1,6 +1,7 @@
 [tools]
 # harness:begin tools
 actionlint = "1.7.12"
+"aqua:EmbarkStudios/cargo-deny" = "0.22.2"
 "github:bnjbvr/cargo-machete" = "0.10.1"
 glab = "1.133.0"
 lychee = "0.24.2"
@@ -82,6 +83,10 @@ run = "cargo clippy --locked --workspace --all-targets --all-features --no-deps 
 description = "Run Rust workspace tests"
 run = "cargo test --locked --workspace"
 
+[tasks."rust:deny"]
+description = "Check dependency advisories, licenses, bans, and sources"
+run = "cargo deny check"
+
 [tasks."rust:build"]
 description = "Build the Rust workspace"
 run = "cargo build --locked --workspace"
@@ -95,3 +100,7 @@ run = [ "cargo fmt --all -- --check", "cargo clippy --locked --workspace --all-t
 description = "Check the project"
 depends = [ "docs:check", "rust:check" ]
 # harness:end tasks
+
+[tasks.audit]
+description = "Audit dependencies"
+depends = ["rust:deny"]
