@@ -50,9 +50,17 @@ run = "typos"
 description = "Lint GitHub Actions workflows"
 run = [ "actionlint", "zizmor .github/workflows" ]
 
+[tasks."ci:gitlab:yaml"]
+description = "Lint GitLab CI YAML"
+run = "yamllint .gitlab-ci.yml"
+
+[tasks."ci:gitlab:lint"]
+description = "Validate GitLab CI configuration with glab"
+run = "glab ci lint"
+
 [tasks."ci:gitlab"]
 description = "Lint GitLab CI configuration"
-run = [ "yamllint .gitlab-ci.yml", "glab ci lint" ]
+depends = [ "ci:gitlab:yaml", "ci:gitlab:lint" ]
 
 [tasks."ci:shell"]
 description = "Lint POSIX sh scripts with shellcheck"

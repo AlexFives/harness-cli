@@ -195,7 +195,8 @@ own.
 ### Checks
 
 - `ci:github` runs `actionlint` and `zizmor` over `.github/workflows`.
-- `ci:gitlab` runs `yamllint` and `glab ci lint` over `.gitlab-ci.yml`.
+- `ci:gitlab:yaml` runs `yamllint`; `ci:gitlab:lint` runs `glab ci lint`.
+  `ci:gitlab` combines both.
 - `ci:shell` runs `shellcheck` in POSIX sh mode over `scripts/*.sh`.
 - Mutation runs, dependency audits, and container scans belong to
   scheduled jobs, not to every pull request.

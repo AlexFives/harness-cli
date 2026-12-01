@@ -1,0 +1,25 @@
+---
+stages:
+  - check
+
+check:
+  stage: check
+  image: ubuntu:24.04
+  variables:
+    MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
+    MISE_VERSION: v2026.11.16
+    HARNESS_TEST_REPO: $CI_PROJECT_DIR/../harness
+  cache:
+    key: mise
+    paths:
+      - .mise
+  before_script:
+    - apt-get update && apt-get install -y curl git
+    - curl -fsSL https://mise.run | sh
+    - export PATH="$HOME/.local/bin:$PATH"
+    - mise install
+    - git clone --depth 1 https://github.com/AlexFives/harness ../harness
+  script:
+    - mise run harness:check
+    - mise run ci:github
+    - mise run ci:gitlab:yaml
