@@ -18,6 +18,7 @@ check:
     - curl -fsSL https://mise.run | sh
     - export PATH="$HOME/.local/bin:$PATH"
     - mise install
+    - mise exec -- rustup component add rustfmt clippy
     - git clone --depth 1 https://github.com/AlexFives/qarness ../qarness
   script:
     - mise run harness:check
