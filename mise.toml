@@ -3,6 +3,7 @@
 actionlint = "1.7.12"
 "aqua:EmbarkStudios/cargo-deny" = "0.22.2"
 "github:bnjbvr/cargo-machete" = "0.10.1"
+gitleaks = "8.30.1"
 glab = "1.133.0"
 lychee = "0.24.2"
 rumdl = "0.3.6"
@@ -67,6 +68,10 @@ depends = [ "ci:gitlab:yaml", "ci:gitlab:lint" ]
 description = "Lint POSIX sh scripts with shellcheck"
 run = "shellcheck -s sh scripts/*.sh"
 
+[tasks."security:secrets"]
+description = "Scan the working tree for secrets with gitleaks"
+run = "gitleaks dir ."
+
 [tasks."rust:fmt"]
 description = "Format Rust code"
 run = "cargo fmt --all"
@@ -98,7 +103,7 @@ run = [ "cargo fmt --all -- --check", "cargo clippy --locked --workspace --all-t
 
 [tasks."harness:check"]
 description = "Check the project"
-depends = [ "docs:check", "rust:check" ]
+depends = [ "docs:check", "security:secrets", "rust:check" ]
 # harness:end tasks
 
 [tasks.audit]

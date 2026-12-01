@@ -1,4 +1,4 @@
-packs = ["spec-driven", "docs-quality", "testing", "ci"]
+packs = ["spec-driven", "docs-quality", "testing", "ci", "security"]
 
 [[targets]]
 dir = "."
