@@ -5,6 +5,8 @@ packs to a project. It initializes `AGENTS.md`, `mise.toml`, and
 `.agents/skills` from a `harness.toml` configuration and keeps managed
 blocks in sync.
 
+Behavior is specified in [docs/specs/harness-cli.md](docs/specs/harness-cli.md).
+
 ## Requirements
 
 - Rust 1.100 or newer to build.
