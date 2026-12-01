@@ -1,0 +1,6 @@
+packs = ["spec-driven", "docs-quality", "testing"]
+
+[[targets]]
+dir = "."
+direction = "cli"
+language = "rust"

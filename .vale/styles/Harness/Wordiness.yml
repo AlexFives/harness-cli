@@ -1,0 +1,10 @@
+extends: substitution
+message: 'Shorten to "%s" (found "%s").'
+level: warning
+ignorecase: true
+capitalize: true
+swap:
+  in order to: to
+  at this moment: now
+  due to the fact that: because
+  in the event that: if

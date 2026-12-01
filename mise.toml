@@ -1,4 +1,10 @@
 [tools]
+# harness:begin tools
+"github:bnjbvr/cargo-machete" = "0.10.1"
+lychee = "0.24.2"
+rumdl = "0.3.6"
+vale = "3.28.1"
+# harness:end tools
 rust = { version = "1.100.0", components = "rustfmt,clippy" }
 
 [tasks.fmt]
@@ -20,3 +26,42 @@ run = "cargo test"
 [tasks.check]
 description = "Format, lint, and test"
 depends = ["fmt:check", "clippy", "test"]
+
+# harness:begin tasks
+[tasks."docs:check"]
+description = "Check documentation structure, style, and local links"
+run = [ "rumdl check README.md AGENTS.md docs", "vale README.md AGENTS.md docs", "lychee --offline --include-fragments -- README.md AGENTS.md docs" ]
+
+[tasks."docs:links"]
+description = "Check external links in documentation"
+run = "lychee --include-fragments --exclude-loopback -- README.md AGENTS.md docs"
+
+[tasks."rust:fmt"]
+description = "Format Rust code"
+run = "cargo fmt --all"
+
+[tasks."rust:fmt:check"]
+description = "Check Rust formatting"
+run = "cargo fmt --all -- --check"
+
+[tasks."rust:clippy"]
+description = "Run Clippy without warnings"
+run = "cargo clippy --locked --workspace --all-targets --all-features --no-deps -- -D warnings"
+
+[tasks."rust:test"]
+description = "Run Rust workspace tests"
+run = "cargo test --locked --workspace"
+
+[tasks."rust:build"]
+description = "Build the Rust workspace"
+run = "cargo build --locked --workspace"
+
+[tasks."rust:check"]
+description = "Check Rust formatting, lints, dependencies, and tests"
+depends = [ "rust:test" ]
+run = [ "cargo fmt --all -- --check", "cargo clippy --locked --workspace --all-targets --all-features --no-deps -- -D warnings", "cargo machete --skip-target-dir" ]
+
+[tasks."harness:check"]
+description = "Check the project"
+depends = [ "docs:check", "rust:check" ]
+# harness:end tasks

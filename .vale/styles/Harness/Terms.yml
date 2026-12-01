@@ -1,0 +1,9 @@
+extends: substitution
+message: 'Use "%s" (found "%s").'
+level: error
+ignorecase: true
+swap:
+  'front[- ]end': 'frontend'
+  'back[- ]end': 'backend'
+  'e-mail': 'email'
+  'web site': 'website'

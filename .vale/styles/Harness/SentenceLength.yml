@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Sentence length is %d words. Try splitting it.'
+level: warning
+scope: sentence
+max: 30
+token: '\p{L}+(?:[-‑]\p{L}+)*'
