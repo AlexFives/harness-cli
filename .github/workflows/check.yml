@@ -15,6 +15,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      HARNESS_TEST_REPO: ${{ github.workspace }}/../harness
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -23,5 +25,7 @@ jobs:
         with:
           install: true
           cache: true
+      - name: Clone harness packs
+        run: git clone --depth 1 https://github.com/AlexFives/harness ../harness
       - run: mise run harness:check
       - run: mise run ci:github

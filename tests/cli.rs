@@ -1,17 +1,6 @@
-use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use tempfile::TempDir;
-
-fn repo() -> PathBuf {
-    if let Ok(path) = std::env::var("HARNESS_TEST_REPO") {
-        return PathBuf::from(path);
-    }
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .expect("parent")
-        .join("harness")
-}
 
 fn bin() -> &'static str {
     env!("CARGO_BIN_EXE_harness")
@@ -43,7 +32,7 @@ fn init_without_targets_exits_two() {
         .arg("--project")
         .arg(project.path())
         .arg("--repo")
-        .arg(repo())
+        .arg(project.path())
         .output()
         .expect("run");
     assert_eq!(output.status.code(), Some(2));
@@ -58,7 +47,7 @@ fn sync_without_manifest_exits_one() {
         .arg("--project")
         .arg(project.path())
         .arg("--repo")
-        .arg(repo())
+        .arg(project.path())
         .output()
         .expect("run");
     assert_eq!(output.status.code(), Some(1));
