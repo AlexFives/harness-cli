@@ -7,6 +7,21 @@ use harness_cli::packs::{load_pack, missing_repo_error, PackKind};
 use harness_cli::sync::{build_plan, relative_path, run_sync, ChangeStatus, SyncResult};
 use harness_cli::toml_text::json_string;
 
+#[derive(Debug)]
+struct UsageError(String);
+
+impl std::fmt::Display for UsageError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for UsageError {}
+
+fn usage<T>(message: impl Into<String>) -> Result<T> {
+    Err(anyhow::Error::new(UsageError(message.into())))
+}
+
 const HELP: &str = "\
 harness — apply harness packs to a project
 
@@ -25,7 +40,12 @@ Global options:
 fn main() {
     if let Err(error) = run() {
         eprintln!("harness: {error}");
-        std::process::exit(1);
+        let code = if error.downcast_ref::<UsageError>().is_some() {
+            2
+        } else {
+            1
+        };
+        std::process::exit(code);
     }
 }
 
@@ -59,7 +79,7 @@ fn run() -> Result<()> {
         "check" => sync_command(rest, repo.as_deref(), true),
         "compose" => compose(rest, repo.as_deref()),
         "doctor" => doctor_command(repo.as_deref()),
-        other => bail!("unknown command \"{other}\""),
+        other => usage(format!("unknown command \"{other}\"")),
     }
 }
 
@@ -197,7 +217,7 @@ fn init(args: &[String], repo: Option<&str>) -> Result<()> {
             let packs = values_of(args, "--pack");
             let raw_targets = values_of(args, "--target");
             if raw_targets.is_empty() {
-                bail!("init needs --profile or at least one --target");
+                return usage("init needs --profile or at least one --target");
             }
             let mut text = String::new();
             let packs: Vec<String> = packs.iter().map(|pack| json_string(pack)).collect();
@@ -205,7 +225,7 @@ fn init(args: &[String], repo: Option<&str>) -> Result<()> {
             for raw in raw_targets {
                 let parts: Vec<&str> = raw.split(':').collect();
                 if parts.len() != 3 || parts.iter().any(|part| part.trim().is_empty()) {
-                    bail!("target \"{raw}\" must be dir:direction:language");
+                    return usage(format!("target \"{raw}\" must be dir:direction:language"));
                 }
                 text.push_str(&format!(
                     "\n[[targets]]\ndir = {}\ndirection = {}\nlanguage = {}\n",

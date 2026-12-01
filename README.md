@@ -41,6 +41,9 @@ and their parents for `core/pack.toml`.
 - `compose` prints one composed `AGENTS.md` without writing anything.
 - `doctor` validates pack manifests, tasks, tools, and skill frontmatter.
 
+Exit codes: `0` for success, `1` for an expected error, and `2` for a usage
+error.
+
 ## Parity
 
 The composition logic mirrors `scripts/sync.ts` in the harness repository.
