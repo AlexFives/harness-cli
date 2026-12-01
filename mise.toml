@@ -1,0 +1,22 @@
+[tools]
+rust = { version = "1.100.0", components = "rustfmt,clippy" }
+
+[tasks.fmt]
+description = "Format the CLI"
+run = "cargo fmt"
+
+[tasks."fmt:check"]
+description = "Check formatting"
+run = "cargo fmt --check"
+
+[tasks.clippy]
+description = "Lint without warnings"
+run = "cargo clippy --all-targets -- -D warnings"
+
+[tasks.test]
+description = "Run tests"
+run = "cargo test"
+
+[tasks.check]
+description = "Format, lint, and test"
+depends = ["fmt:check", "clippy", "test"]

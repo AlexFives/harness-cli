@@ -1,0 +1,18 @@
+[package]
+name = "harness-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Apply harness packs to a project"
+license = "MIT"
+
+[[bin]]
+name = "harness"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+toml = { version = "0.9", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"
+
